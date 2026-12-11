@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-const BIRU = "0000FF", FONT = "Times New Roman";
+const BIRU = "0070C0", FONT = "Times New Roman";
 let files = [], urutan = [], foto = [], giliran = 0;
 
 function susun() {
