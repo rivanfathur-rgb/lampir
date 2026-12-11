@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LampirGen</title>
+<style>
+:root{color-scheme:light dark;--biru:#2438d6;--garis:#8893c9}
+body{font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:auto;padding:16px}
+h1{color:var(--biru);font-family:"Times New Roman",serif;text-align:center;margin:0}
+fieldset{border:1px solid var(--garis);margin:16px 0;min-width:0}
+label{display:block;margin:8px 0}
+input:not([type=checkbox]),select,textarea{font:inherit;max-width:100%;box-sizing:border-box}
+textarea,input[type=text]{width:100%}
+#pratinjau{display:flex;flex-wrap:wrap;gap:8px}
+#pratinjau div{width:30%;font-size:12px;text-align:center;word-break:break-all}
+#pratinjau img{width:100%}
+#pratinjau input{width:4em}
+button{font:inherit;width:100%;padding:12px;background:var(--biru);color:#fff;border:0}
+button:disabled{opacity:.5}
+</style>
+</head>
+<body>
+<h1>LampirGen</h1>
+<p style="text-align:center">Lampiran foto otomatis ke Word. Foto diproses di perangkatmu, tidak diunggah.</p>
+
+<label>Pilih foto<br><input id="berkas" type="file" multiple accept=".jpg,.jpeg,.png,.bmp,.gif,.webp"></label>
+<label>Urutan foto
+<select id="mode"><option value="pilih">Sesuai urutan pilih</option><option value="nama">Nama file (A-Z)</option><option value="angka">Nama file berupa angka</option></select></label>
+
+<fieldset><legend>Susunan dan ukuran</legend>
+<label>Kolom <input id="kolom" type="number" min="1" max="6" value="2"></label>
+<label>Baris per halaman (kosong = otomatis) <input id="bph" type="number" min="1" max="20"></label>
+<label>Lebar foto (cm) <input id="lebar" type="number" step="0.1" value="7.91"></label>
+<label>Tinggi foto (cm) <input id="tinggi" type="number" step="0.1" value="5.93"></label>
+<label>Gaya garis <select id="gaya"><option value="baris">Kotak per baris</option><option value="grid">Tiap foto punya kotak</option><option value="tanpa">Tanpa garis</option></select></label>
+<label>Tebal garis (1/8 pt) <input id="tebal" type="number" min="2" max="24" value="12"></label>
+<label>Kertas <select id="kertas"><option>A4</option><option>Letter</option></select></label>
+<label><input id="landscape" type="checkbox"> Halaman landscape</label>
+<label>Margin (cm) <input id="margin" type="number" step="0.1" value="2.54"></label>
+</fieldset>
+
+<fieldset><legend>Teks atas dan bawah</legend>
+<label><input id="atasOn" type="checkbox" checked> Tampilkan teks atas</label>
+<label>Teks atas ({n} = nomor foto)<input id="atasDef" type="text" value="TABEL 1.1 BARIS {n}"></label>
+<label>Teks atas khusus<textarea id="atas" rows="3" placeholder="3: TABEL 1.2 BARIS 1"></textarea></label>
+<label><input id="bawahOn" type="checkbox" checked> Tampilkan teks bawah</label>
+<label>Teks bawah default<input id="bawahDef" type="text"></label>
+<label>Keterangan gambar<textarea id="bawah" rows="6" placeholder="1: R1=220Ohm&#10;2: V1=5V"></textarea></label>
+<label><input id="atasBold" type="checkbox" checked> Atas tebal</label>
+<label><input id="bawahBold" type="checkbox"> Bawah tebal</label>
+<label>Ukuran teks (pt) <input id="ukuran" type="number" min="6" max="30" value="12"></label>
+</fieldset>
+
+<p id="status" role="status"></p>
+<div id="pratinjau"></div>
+<label>Nama file hasil<input id="nama" type="text" value="Lampiran.docx"></label>
+<button id="buat" disabled>Buat Word</button>
+
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
