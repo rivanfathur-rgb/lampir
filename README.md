@@ -6,6 +6,20 @@ Aplikasi web untuk menyusun foto lampiran laporan praktikum ke dokumen Word (.do
 
 > Aplikasi berjalan di hosting gratis Streamlit, jadi bisa "tertidur" kalau lama tidak dipakai. Kalau muncul tombol untuk membangunkannya, klik saja dan tunggu beberapa saat.
 
+## Versi browser
+
+Selain versi utama di atas, ada versi kedua yang memproses foto langsung di perangkat (foto tidak diunggah) dan tidak "tertidur": https://rivanfathur-rgb.github.io/lampir/
+
+Bedanya dengan versi utama:
+
+- Garis tabel dan seluruh tulisan berwarna biru, dengan font Times New Roman
+- Orientasi foto disamakan mengikuti mayoritas (diputar 90° searah jarum jam)
+- Foto dipotong tengah agar ukurannya seragam
+- Format TIFF tidak didukung
+- Foto diproses ulang menjadi JPEG sebelum dimasukkan ke Word
+
+Cek pratinjau sebelum mengunduh, karena arah putaran bisa terbalik dan bagian pinggir foto bisa terpotong.
+
 ## Tampilan
 
 <p align="center">
@@ -55,12 +69,13 @@ Pustaka yang dipasang: `streamlit`, `python-docx`, dan `pillow`.
 
 ## Teknologi
 
-Python, Streamlit, python-docx, Pillow, pandas
+Python, Streamlit, python-docx, Pillow, pandas. Versi browser: HTML, CSS, JavaScript, docx.js.
 
 ## Struktur
 
 - `app.py`: tampilan dan alur aplikasi web
 - `lampiran_core.py`: logika pembuatan dokumen Word
+- `index.html`, `app.js`: versi browser
 
 ## Pembuat
 
